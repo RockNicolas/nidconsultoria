@@ -29,6 +29,7 @@ const input =
 export function Contact() {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [err, setErr] = useState("");
+  const [waLink, setWaLink] = useState("");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -54,7 +55,9 @@ export function Contact() {
         `E-mail: ${data.email}`,
         `Desafio: ${data.mensagem}`,
       ].join("\n");
-      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      const link = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      setWaLink(link);
+      window.open(link, "_blank", "noopener");
       setErr(error instanceof Error ? error.message : "Falha no envio.");
       setState("error");
     }
@@ -117,7 +120,14 @@ export function Contact() {
               {state === "sending" ? "Enviando..." : "Enviar mensagem +"}
             </button>
             {state === "done" && <p role="status" className="mt-3 text-center text-[12px] font-semibold text-emerald-700">Mensagem enviada! Retornamos em até 1 dia útil.</p>}
-            {state === "error" && <p role="alert" className="mt-3 text-center text-[11px] text-ink/60">{err} Abrimos o WhatsApp com a sua mensagem para você enviar por lá.</p>}
+            {state === "error" && (
+              <p role="alert" className="mt-3 text-center text-[12px] text-ink/70">
+                {err}{" "}
+                <a href={waLink} target="_blank" rel="noopener noreferrer" className="font-bold text-gold-dark underline underline-offset-2">
+                  Enviar pelo WhatsApp
+                </a>
+              </p>
+            )}
           </form>
         </Reveal>
       </div>

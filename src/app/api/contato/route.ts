@@ -76,5 +76,11 @@ export async function POST(req: Request) {
     }
   }
 
-  return NextResponse.json({ ok: true, emailed });
+  // sem e-mail enviado, o site não confirma o envio: o formulário abre o WhatsApp com a mensagem pronta
+  if (!emailed) {
+    if (!key) console.error("[contato] RESEND_API_KEY não configurada: e-mail não enviado.");
+    return NextResponse.json({ ok: false, error: "Não foi possível enviar por e-mail." }, { status: 502 });
+  }
+
+  return NextResponse.json({ ok: true });
 }

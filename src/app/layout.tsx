@@ -1,27 +1,31 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Analytics } from "@/components/Analytics";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-const SITE = "https://nidconsultoria.com.br";
+const TITLE = "NID Consultoria | Processos para construtoras e Sienge";
 const DESC =
-  "Consultoria em processos empresariais para construtoras de pequeno e médio porte — do mapeamento de processos à implantação do Sienge e aos indicadores em Power BI. 10 anos de experiência.";
+  "Consultoria em processos para construtoras: mapeamento de processos, implantação do Sienge e indicadores em Power BI. 10 anos de experiência.";
 
 export const metadata: Metadata = {
-  title: { default: "NIDconsultoria", template: "%s · NIDconsultoria" },
+  title: { default: TITLE, template: `%s · ${SITE_NAME}` },
   description: DESC,
-  metadataBase: new URL(SITE),
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
   alternates: { canonical: "/" },
   keywords: ["consultoria para construtoras", "implantação Sienge", "mapeamento de processos", "Power BI construção civil", "gestão de obras", "NID Consultoria"],
   openGraph: {
     title: "NID Consultoria — Processos organizados. Obras sob controle.",
     description: "Necessidade · Inovação · Domínio. 10 anos transformando a gestão de construtoras.",
-    url: SITE,
-    siteName: "NID Consultoria",
+    url: SITE_URL,
+    siteName: SITE_NAME,
     type: "website",
     locale: "pt_BR",
   },
-  twitter: { card: "summary_large_image", title: "NID Consultoria", description: DESC },
-  robots: { index: true, follow: true },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESC },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  // só é necessário se a verificação no Search Console for por tag HTML (pelo DNS não precisa)
+  verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION },
 };
 
 export const viewport: Viewport = {
@@ -30,13 +34,14 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
+const business = {
   "@type": "ProfessionalService",
+  "@id": `${SITE_URL}/#empresa`,
   name: "NID Consultoria em Processos Empresariais",
-  alternateName: "NIDconsultoria",
-  url: SITE,
-  logo: `${SITE}/icon.png`,
+  alternateName: [SITE_NAME, "NIDconsultoria"],
+  url: SITE_URL,
+  logo: `${SITE_URL}/icon.png`,
+  image: `${SITE_URL}/icon.png`,
   description: DESC,
   slogan: "Necessidade · Inovação · Domínio",
   foundingDate: "2016",
@@ -46,6 +51,15 @@ const jsonLd = {
   sameAs: ["https://instagram.com/nidconsultoria"],
   areaServed: { "@type": "Country", name: "Brasil" },
   knowsAbout: ["Mapeamento de processos", "Implantação do ERP Sienge", "Power BI", "Gestão técnica e financeira de construtoras", "BPO"],
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    // ajuda o Google a mostrar "NID Consultoria" como nome do site nos resultados
+    { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: SITE_NAME, alternateName: "NIDconsultoria", url: SITE_URL, inLanguage: "pt-BR", publisher: { "@id": business["@id"] } },
+    business,
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
