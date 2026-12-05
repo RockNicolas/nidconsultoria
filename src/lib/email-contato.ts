@@ -77,10 +77,9 @@ ${rotulo("O DESAFIO")}
 <div style="margin-top:12px; font-size:17px; line-height:29px; color:#2b303a; word-break:break-word;">${desafio}</div>
 </td></tr>
 
-<tr><td class="lado" style="padding:30px 44px 32px;">
+<tr><td class="lado" style="padding:30px 44px 20px;">
 <a class="botao" href="${linkWhats}" style="${botao} background:#f0b323; border:1px solid #f0b323;">Chamar no WhatsApp&nbsp; +</a>
 ${linkEmail ? `<a class="botao" href="${linkEmail}" style="${botao} background:#ffffff; border:1px solid #cfd2d8;">Responder por e-mail</a>` : ""}
-<div style="margin-top:8px; font-size:13px; line-height:20px; color:#6b7079;">O site promete retorno em até <strong style="color:#14181f;">1 dia útil</strong>.</div>
 </td></tr>
 
 <tr><td class="lado" bgcolor="#14181f" style="background:#14181f; padding:26px 44px 28px;">

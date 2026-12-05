@@ -130,7 +130,6 @@ export function Contact() {
         <Reveal delay={0.1}>
           <form onSubmit={onSubmit} aria-busy={state === "sending"} className="relative rounded-2xl bg-white p-5 text-ink shadow-2xl sm:p-7">
             <h3 className="text-base font-extrabold">Solicite um diagnóstico</h3>
-            <p className="mt-0.5 text-[12px] text-ink/65">Retornamos em até 1 dia útil.</p>
             <input name="site" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               <input aria-label="Seu nome" name="nome" required placeholder="Seu nome" autoComplete="name" className={input} />
@@ -146,7 +145,7 @@ export function Contact() {
             >
               {state === "sending" ? "Enviando..." : "Enviar mensagem +"}
             </button>
-            {state === "done" && <p role="status" className="mt-3 text-center text-[12px] font-semibold text-emerald-700">Mensagem enviada! Retornamos em até 1 dia útil.</p>}
+            {state === "done" && <p role="status" className="mt-3 text-center text-[12px] font-semibold text-emerald-700">Mensagem enviada!</p>}
             {state === "invalid" && <p role="alert" className="mt-3 text-center text-[12px] font-semibold text-red-700">{err}</p>}
             {state === "error" && (
               <p role="alert" className="mt-3 text-center text-[12px] text-ink/70">
