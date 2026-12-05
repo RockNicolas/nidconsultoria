@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { appendFile, mkdir } from "node:fs/promises";
 import path from "node:path";
+import { montarEmailContato } from "@/lib/email-contato";
+import { ERRO_EMAIL, ERRO_TELEFONE, emailValido, mascaraTelefone, telefoneValido } from "@/lib/validacao";
 
 export const runtime = "nodejs";
 
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 const clean = (v: unknown, max = 1000) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 // limite simples por IP (memória do processo): 5 envios / 10 min
@@ -37,9 +38,9 @@ export async function POST(req: Request) {
     mensagem: clean(body.mensagem, 2000),
     em: new Date().toISOString(),
   };
-  if (!lead.nome || lead.whatsapp.replace(/\D/g, "").length < 10) {
-    return NextResponse.json({ ok: false, error: "Informe nome e WhatsApp válidos." }, { status: 400 });
-  }
+  const invalido = !lead.nome ? "Informe o seu nome." : !telefoneValido(lead.whatsapp) ? ERRO_TELEFONE : lead.email && !emailValido(lead.email) ? ERRO_EMAIL : "";
+  if (invalido) return NextResponse.json({ ok: false, error: invalido }, { status: 400 });
+  lead.whatsapp = mascaraTelefone(lead.whatsapp);
 
   // 1) guarda o lead (JSON por linha). Em hospedagem serverless o disco é efêmero: use o e-mail como registro principal.
   try {
@@ -63,10 +64,7 @@ export async function POST(req: Request) {
           from: process.env.CONTACT_FROM ?? "Site NID <onboarding@resend.dev>",
           to: [process.env.CONTACT_TO ?? "contato@nidconsultoria.com.br"],
           reply_to: lead.email || undefined,
-          subject: `Novo contato pelo site: ${lead.nome}${lead.empresa ? ` (${lead.empresa})` : ""}`,
-          html: `<h2>Novo pedido de diagnóstico</h2>
-<p><b>Nome:</b> ${esc(lead.nome)}<br><b>Empresa:</b> ${esc(lead.empresa)}<br><b>WhatsApp:</b> ${esc(lead.whatsapp)}<br><b>E-mail:</b> ${esc(lead.email)}</p>
-<p><b>Desafio:</b><br>${esc(lead.mensagem).replace(/\n/g, "<br>")}</p>`,
+          ...montarEmailContato(lead),
         }),
       });
       emailed = r.ok;

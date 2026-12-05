@@ -1,9 +1,10 @@
 "use client";
-import { useState, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import Image from "next/image";
 import { Phone, Mail, ShieldCheck } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { track } from "@/lib/track";
+import { ERRO_EMAIL, ERRO_TELEFONE, emailValido, mascaraTelefone, telefoneValido } from "@/lib/validacao";
 
 function Instagram({ size = 16 }: { size?: number }) {
   return (
@@ -26,8 +27,28 @@ const CHANNELS = [
 const input =
   "w-full rounded-lg border border-black/10 bg-cream/60 px-3 py-2.5 text-base pointer-fine:text-[13px] text-ink outline-none placeholder:text-ink/65 transition focus:border-gold focus:bg-white focus:ring-2 focus:ring-gold/30";
 
+/* aplica a máscara enquanto se digita, sem jogar o cursor para o fim ao corrigir no meio */
+function aoDigitarTelefone(e: ChangeEvent<HTMLInputElement>) {
+  const campo = e.target;
+  const cursor = campo.selectionStart ?? campo.value.length;
+  const noFim = cursor === campo.value.length;
+  let faltam = campo.value.slice(0, cursor).replace(/\D/g, "").length;
+  campo.value = mascaraTelefone(campo.value);
+  if (!noFim) {
+    let pos = 0;
+    while (pos < campo.value.length && faltam > 0) if (/\d/.test(campo.value[pos++])) faltam--;
+    campo.setSelectionRange(pos, pos);
+  }
+  campo.setCustomValidity(!campo.value || telefoneValido(campo.value) ? "" : ERRO_TELEFONE);
+}
+
+function aoDigitarEmail(e: ChangeEvent<HTMLInputElement>) {
+  const campo = e.target;
+  campo.setCustomValidity(!campo.value || emailValido(campo.value) ? "" : ERRO_EMAIL);
+}
+
 export function Contact() {
-  const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [state, setState] = useState<"idle" | "sending" | "done" | "error" | "invalid">("idle");
   const [err, setErr] = useState("");
   const [waLink, setWaLink] = useState("");
 
@@ -41,6 +62,12 @@ export function Contact() {
     try {
       const r = await fetch("/api/contato", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
       const j = await r.json().catch(() => ({}));
+      // dado recusado: a pessoa corrige no próprio formulário, sem ir para o WhatsApp
+      if (r.status === 400) {
+        setErr(j.error || "Confira os dados.");
+        setState("invalid");
+        return;
+      }
       if (!r.ok || !j.ok) throw new Error(j.error || "Falha no envio.");
       track("generate_lead");
       form.reset();
@@ -108,8 +135,8 @@ export function Contact() {
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               <input aria-label="Seu nome" name="nome" required placeholder="Seu nome" autoComplete="name" className={input} />
               <input aria-label="Empresa" name="empresa" placeholder="Empresa" autoComplete="organization" className={input} />
-              <input aria-label="WhatsApp" name="whatsapp" required placeholder="WhatsApp" inputMode="tel" autoComplete="tel" className={input} />
-              <input aria-label="E-mail" name="email" type="email" placeholder="E-mail" autoComplete="email" className={input} />
+              <input aria-label="WhatsApp" name="whatsapp" type="tel" required placeholder="WhatsApp com DDD" inputMode="tel" autoComplete="tel" onChange={aoDigitarTelefone} className={input} />
+              <input aria-label="E-mail" name="email" type="email" placeholder="E-mail" autoComplete="email" onChange={aoDigitarEmail} className={input} />
               <textarea aria-label="Desafio" name="mensagem" rows={4} placeholder="Conte um pouco sobre o seu desafio..." className={`${input} resize-none sm:col-span-2`} />
             </div>
             <button
@@ -120,6 +147,7 @@ export function Contact() {
               {state === "sending" ? "Enviando..." : "Enviar mensagem +"}
             </button>
             {state === "done" && <p role="status" className="mt-3 text-center text-[12px] font-semibold text-emerald-700">Mensagem enviada! Retornamos em até 1 dia útil.</p>}
+            {state === "invalid" && <p role="alert" className="mt-3 text-center text-[12px] font-semibold text-red-700">{err}</p>}
             {state === "error" && (
               <p role="alert" className="mt-3 text-center text-[12px] text-ink/70">
                 {err}{" "}
