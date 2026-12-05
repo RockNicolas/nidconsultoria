@@ -22,9 +22,9 @@ export function Hero() {
           transition={{ duration: 0.6 }}
           className="lg:pl-24"
         >
-          <div className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-white/10 bg-white/5 py-1 pl-1 pr-3 backdrop-blur">
-            <span className="rounded-full bg-gold px-2 py-0.5 font-display text-[9px] font-extrabold uppercase text-ink">10 anos</span>
-            <span className="font-display text-[9px] font-bold uppercase tracking-[0.14em] text-white/70 sm:text-[10px]">
+          <div className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border border-white/10 bg-white/5 py-2 pl-2 pr-3 backdrop-blur sm:rounded-full sm:py-1 sm:pl-1">
+            <span className="rounded-full bg-gold px-2 py-0.5 font-display text-[11px] font-extrabold uppercase text-ink">10 anos</span>
+            <span className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-white/70 sm:text-[12px]">
               2016 — 2026 · Necessidade · Inovação · Domínio
             </span>
           </div>

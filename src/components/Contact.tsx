@@ -24,7 +24,7 @@ const CHANNELS = [
 ];
 
 const input =
-  "w-full rounded-lg border border-black/10 bg-cream/60 px-3 py-2.5 text-[13px] text-ink outline-none placeholder:text-ink/65 transition focus:border-gold focus:bg-white focus:ring-2 focus:ring-gold/30";
+  "w-full rounded-lg border border-black/10 bg-cream/60 px-3 py-2.5 text-base pointer-fine:text-[13px] text-ink outline-none placeholder:text-ink/65 transition focus:border-gold focus:bg-white focus:ring-2 focus:ring-gold/30";
 
 export function Contact() {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -80,7 +80,7 @@ export function Contact() {
                     <Icon size={15} />
                   </span>
                   <span>
-                    <span className="block text-[9px] text-white/65">{l}</span>
+                    <span className="block text-[11px] text-white/65">{l}</span>
                     <span className="block break-all text-[13px] font-semibold">{v}</span>
                   </span>
                 </a>
@@ -96,14 +96,14 @@ export function Contact() {
               <Image src="/img/apex-leader.webp" alt="Selo APEX NID Leader 2.0" width={417} height={355} className="h-11 w-auto rounded-md bg-white/5 object-contain" />
               <Image src="/img/apex-summit.webp" alt="Selo APEX Summit 2.0" width={415} height={415} className="h-11 w-auto rounded-md bg-white/5 object-contain" />
             </div>
-            <p className="w-full text-[10px] text-white/65">Especialistas em implantação do ERP Sienge</p>
+            <p className="w-full text-[12px] text-white/65">Especialistas em implantação do ERP Sienge</p>
           </div>
         </Reveal>
 
         <Reveal delay={0.1}>
           <form onSubmit={onSubmit} aria-busy={state === "sending"} className="relative rounded-2xl bg-white p-5 text-ink shadow-2xl sm:p-7">
             <h3 className="text-base font-extrabold">Solicite um diagnóstico</h3>
-            <p className="mt-0.5 text-[10px] text-ink/65">Retornamos em até 1 dia útil.</p>
+            <p className="mt-0.5 text-[12px] text-ink/65">Retornamos em até 1 dia útil.</p>
             <input name="site" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               <input aria-label="Seu nome" name="nome" required placeholder="Seu nome" autoComplete="name" className={input} />

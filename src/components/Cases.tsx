@@ -55,7 +55,7 @@ export function Cases() {
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-ink text-gold transition group-hover:bg-gold group-hover:text-ink">
                   <Icon size={18} />
                 </span>
-                <span className="font-display text-[10px] font-extrabold uppercase tracking-[0.14em] text-gold-dark">{tag}</span>
+                <span className="font-display text-[12px] font-extrabold uppercase tracking-[0.14em] text-gold-dark">{tag}</span>
               </div>
               <h3 className="mt-4 text-lg font-extrabold leading-snug">{title}</h3>
               <dl className="mt-3 space-y-2.5 text-[12px] leading-relaxed">
@@ -74,7 +74,7 @@ export function Cases() {
 function Row({ k, v, strong }: { k: string; v: string; strong?: boolean }) {
   return (
     <div className={`grid grid-cols-[88px_1fr] gap-2 ${strong ? "rounded-lg bg-gold/15 p-2.5 -mx-1" : ""}`}>
-      <dt className="font-display text-[9px] font-extrabold uppercase tracking-wider text-ink/65">{k}</dt>
+      <dt className="font-display text-[11px] font-extrabold uppercase tracking-wider text-ink/65">{k}</dt>
       <dd className={strong ? "font-semibold text-ink" : "text-ink/70"}>{v}</dd>
     </div>
   );

@@ -2,7 +2,7 @@
    Em `cities`, a primeira é a capital, marcada no mapa em `pin` (coordenadas do viewBox).
 
    Empresas:
-   `ok: true`  → cidade/UF confirmada em fonte pública (CNPJ, site ou imprensa).
+   `ok: true`  → cidade/UF confirmada em fonte pública (CNPJ, site ou imprensa) ou pela própria NID.
    `ok: false` → distribuição vem da proposta em vídeo; cidade ainda a confirmar com a NID. */
 export type Company = { name: string; slug?: string; city: string; ok: boolean };
 export type StateInfo = {
@@ -47,10 +47,10 @@ export const STATES: StateInfo[] = [
     cities: ["Fortaleza"],
     pin: { x: 554, y: 141 },
     companies: [
-      { name: "Sete Copa Engenharia", slug: "setecopa", city: "Fortaleza", ok: false },
-      { name: "Duo Construtora", slug: "duo", city: "Fortaleza", ok: false },
-      { name: "Construtora Monte Cristo", slug: "montecristo", city: "Fortaleza", ok: false },
-      { name: "Dinamic", city: "Fortaleza", ok: false },
+      { name: "Sete Copa Engenharia", slug: "setecopa", city: "Fortaleza", ok: true },
+      { name: "Duo Construtora", slug: "duo", city: "Fortaleza", ok: true },
+      { name: "Construtora Monte Cristo", slug: "montecristo", city: "Fortaleza", ok: true },
+      { name: "Dinamic", city: "Fortaleza", ok: true },
     ],
   },
   {

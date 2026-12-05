@@ -3,3 +3,8 @@ node_modules
 out
 next-env.d.ts
 *.tsbuildinfo
+
+# chaves e contatos recebidos pelo site: nunca vão para o GitHub
+.env*
+!.env.example
+.leads/

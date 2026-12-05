@@ -12,7 +12,7 @@ export function Banner() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="font-display text-[9px] font-bold uppercase tracking-[0.2em] text-ink/70 md:text-[10px]"
+          className="font-display text-[11px] font-bold uppercase tracking-[0.2em] text-ink/70 md:text-[12px]"
         >
           A equação é simples — porém extremamente importante
         </motion.p>

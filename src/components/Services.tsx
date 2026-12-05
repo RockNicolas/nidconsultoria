@@ -49,7 +49,7 @@ export function Services() {
                       : "border-black/5 bg-white shadow-[0_6px_24px_-14px_rgba(20,24,31,0.15)]"
                   }`}
                 >
-                  <span className={`absolute right-5 top-5 font-display text-[10px] font-bold ${on ? "text-white" : "text-ink/65"}`}>
+                  <span className={`absolute right-5 top-5 font-display text-[12px] font-bold ${on ? "text-white" : "text-ink/65"}`}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className={`grid h-10 w-10 place-items-center rounded-lg transition-colors ${on ? "bg-gold text-ink" : "bg-ink-2 text-gold"}`}>

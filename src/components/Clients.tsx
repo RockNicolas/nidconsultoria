@@ -47,7 +47,7 @@ export function Clients() {
         <Row items={ROW_A} />
         <Row items={ROW_B} reverse />
       </div>
-      <p className="mt-6 text-center text-[10px] text-ink/65">+ consórcios Integra 5A Meninos e Integra 15AB</p>
+      <p className="mt-6 text-center text-[12px] text-ink/65">+ consórcios Integra 5A Meninos e Integra 15AB</p>
     </section>
   );
 }

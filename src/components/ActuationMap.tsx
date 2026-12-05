@@ -64,7 +64,8 @@ export function ActuationMap() {
         <p className="eyebrow">Mapa de atuação</p>
         <h2 className="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">Onde a NID atua ou já atuou</h2>
         <p className="mt-3 max-w-xl text-[13px] leading-relaxed text-ink/65">
-          Do Sul ao Nordeste, em 12 estados e no Distrito Federal. Passe o mouse ou clique em um local para ver os detalhes.
+          Do Sul ao Nordeste, em 12 estados e no Distrito Federal. <span className="pointer-coarse:hidden">Passe o mouse ou clique</span>
+          <span className="hidden pointer-coarse:inline">Toque</span> em um local para ver os detalhes.
         </p>
 
         <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1.7fr_1fr]">
@@ -114,7 +115,7 @@ export function ActuationMap() {
                   transition={{ duration: 0.22 }}
                 >
                   <h3 className="text-base font-extrabold">{cur.name}</h3>
-                  <p className="font-display text-[9px] font-bold uppercase tracking-wider text-gold-dark">
+                  <p className="font-display text-[11px] font-bold uppercase tracking-wider text-gold-dark">
                     {cur.region}
                     {cur.hq ? " · Sede" : ""}
                   </p>
@@ -139,19 +140,19 @@ export function ActuationMap() {
                                 // eslint-disable-next-line @next/next/no-img-element
                                 <img src={`/clientes/${c.slug}.webp`} alt="" loading="lazy" decoding="async" className="max-h-full max-w-full object-contain" />
                               ) : (
-                                <span className="font-display text-[9px] font-extrabold text-ink/65">{c.name.slice(0, 3).toUpperCase()}</span>
+                                <span className="font-display text-[11px] font-extrabold text-ink/65">{c.name.slice(0, 3).toUpperCase()}</span>
                               )}
                             </span>
                             <span className="min-w-0">
                               <span className="block truncate text-[12px] font-bold leading-tight">{c.name}</span>
-                              <span className="block text-[10px] text-ink/65">{c.ok ? c.city : c.city === "a confirmar" ? "cidade a confirmar" : `${c.city} (a confirmar)`}</span>
+                              <span className="block text-[12px] text-ink/65">{c.ok ? c.city : c.city === "a confirmar" ? "cidade a confirmar" : `${c.city} (a confirmar)`}</span>
                             </span>
                           </li>
                         ))}
                       </ul>
                     </>
                   )}
-                  {cur.id === "sp" && <p className="mt-3 text-[10px] text-ink/65">E mais empresas atendidas na região.</p>}
+                  {cur.id === "sp" && <p className="mt-3 text-[12px] text-ink/65">E mais empresas atendidas na região.</p>}
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -160,7 +161,7 @@ export function ActuationMap() {
               {STATS.map((s) => (
                 <div key={s.l}>
                   <dt className="font-display text-2xl font-extrabold text-gold-dark">{s.v}</dt>
-                  <dd className="text-[10px] text-ink/65">{s.l}</dd>
+                  <dd className="text-[12px] text-ink/65">{s.l}</dd>
                 </div>
               ))}
             </dl>
@@ -244,7 +245,7 @@ function Tooltip({ info }: { info: StateInfo }) {
         className="w-60 rounded-xl bg-ink p-3 text-white shadow-2xl"
       >
         <p className="text-sm font-extrabold">{info.name}</p>
-        <p className="font-display text-[9px] font-bold uppercase tracking-wider text-gold">
+        <p className="font-display text-[11px] font-bold uppercase tracking-wider text-gold">
           {info.region}
           {info.hq ? " · Sede" : ""}
         </p>
@@ -258,7 +259,7 @@ function Tooltip({ info }: { info: StateInfo }) {
             {info.companies.map((c) => c.name).join(", ")}
           </p>
         )}
-        <p className="mt-2 text-[10px] text-white/60">Clique para ver todos os detalhes.</p>
+        <p className="mt-2 text-[12px] text-white/60">Clique para ver todos os detalhes.</p>
       </motion.div>
     </div>
   );

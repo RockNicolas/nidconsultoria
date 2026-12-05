@@ -54,7 +54,7 @@ O registro atual é `v=spf1 include:187.110.175.75 ~all`. Está incorreto, porqu
 
 - [ ] A Star San aparece em Uberlândia, mas a lista de Minas Gerais cita só Belo Horizonte.
 - [ ] O Rio de Janeiro não está na lista de estados atendidos. Está certo?
-- [ ] Cidade das empresas marcadas como "a confirmar" no mapa (`src/data/atuacao.ts`).
+- [ ] Cidade da Pilotti Engenharia (SP) e da Star San (MG), ainda marcadas como "a confirmar" no mapa (`src/data/atuacao.ts`).
 
 ## Lembrete
 
