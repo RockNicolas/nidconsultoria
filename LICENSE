@@ -1,0 +1,41 @@
+LICENÇA PROPRIETÁRIA — TODOS OS DIREITOS RESERVADOS
+
+Copyright (c) 2026 Rock Software Solutions e NID Consultoria em Processos Empresariais.
+
+1. TITULARIDADE E PROTEÇÃO
+   O código-fonte, o design, a estrutura e a documentação deste site são protegidos
+   em nome da Rock Software Solutions e da NID Consultoria em Processos
+   Empresariais, nos termos da Lei nº 9.609/1998 (programas de computador), da
+   Lei nº 9.610/1998 (direitos autorais) e das demais normas aplicáveis.
+
+2. USO NÃO AUTORIZADO
+   Sem autorização prévia e por escrito das titulares, é proibido copiar,
+   reproduzir, modificar, distribuir, publicar, sublicenciar, vender ou reutilizar,
+   no todo ou em parte, o material descrito no item 1. O acesso ao site ou ao
+   repositório não concede qualquer licença de uso.
+
+3. MARCAS E CONTEÚDO
+   O nome, o logotipo, os textos institucionais e as fotografias da NID Consultoria
+   pertencem à NID Consultoria. O nome e a marca Rock Software Solutions pertencem
+   à Rock Software Solutions.
+   Os logotipos de clientes e parceiros, os selos de premiação e as marcas de
+   terceiros citadas (como Sienge e Power BI) pertencem aos respectivos donos e não
+   são abrangidos por esta licença.
+
+4. COMPONENTES DE TERCEIROS
+   Os componentes abaixo continuam regidos pelas próprias licenças, que prevalecem
+   sobre este documento no que se refere a eles:
+
+   - Next.js, React, React DOM, Framer Motion e Tailwind CSS: MIT
+   - Lucide: ISC
+   - Fontes Montserrat e DM Sans (pacotes Fontsource): SIL Open Font License 1.1
+   - Mapa do Brasil, de @svg-maps/brazil, por Victor Cazanave: Creative Commons
+     Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). O desenho foi
+     adaptado (cores, marcadores e interação).
+
+5. AUSÊNCIA DE GARANTIA
+   O material é fornecido no estado em que se encontra, sem garantias além das
+   previstas em contrato ou em lei.
+
+6. AUTORIZAÇÕES
+   Pedidos de autorização: contato@nidconsultoria.com.br

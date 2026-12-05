@@ -85,6 +85,14 @@ export function ActuationMap() {
                 </li>
               ))}
             </ul>
+            {/* crédito exigido pela licença CC BY 4.0 do desenho do mapa */}
+            <p className="mt-2 text-center text-[11px] text-ink/65">
+              Mapa base:{" "}
+              <a href="https://github.com/VictorCazanave/svg-maps" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                @svg-maps/brazil, de Victor Cazanave
+              </a>
+              , <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">CC BY 4.0</a>, adaptado.
+            </p>
           </Reveal>
 
           <Reveal delay={0.1} className="min-w-0">
