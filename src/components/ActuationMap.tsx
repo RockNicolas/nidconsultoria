@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { BRAZIL_STATES, BRAZIL_VIEWBOX } from "@/data/brazil";
+import { BRAZIL_STATES } from "@/data/brazil";
 import { STATES, type StateInfo } from "@/data/atuacao";
 import { motion, AnimatePresence } from "framer-motion";
 import { Reveal } from "./Reveal";
@@ -11,26 +11,63 @@ const STATS = [
   { v: "30+", l: "empresas parceiras" },
 ];
 
-/* Área do desenho com rótulos: o mapa (613 de largura) mais as colunas de texto à direita. */
-const W = 860;
-const H = 650;
+type Callout = { d: string; x: number; y: number; w: number };
 
 /* Linha de chamada e posição do nome de cada local, como na apresentação da NID.
-   `d` sai do ponto da capital; (x, y) é o início do texto, logo acima da linha. */
-const CALLOUTS: Record<string, { d: string; x: number; y: number; w: number }> = {
-  ce: { d: "M554,141 L575,120 H845", x: 650, y: 120, w: 195 },
-  pb: { d: "M611,195 L625,190 H845", x: 650, y: 190, w: 195 },
-  ba: { d: "M554,289 L575,270 H845", x: 650, y: 270, w: 195 },
-  df: { d: "M406,334 L422,318 H845", x: 650, y: 318, w: 195 },
-  go: { d: "M385,349 L394,356 H845", x: 650, y: 356, w: 195 },
-  mg: { d: "M469,401 L477,393 H845", x: 650, y: 393, w: 195 },
-  es: { d: "M525,407 L545,429 H845", x: 650, y: 429, w: 195 },
-  sp: { d: "M428,457 L437,466 H845", x: 650, y: 466, w: 195 },
-  pr: { d: "M385,489 L401,505 H610", x: 470, y: 505, w: 140 },
-  sc: { d: "M396,524 L412,540 H610", x: 460, y: 540, w: 150 },
-  rs: { d: "M354,563 L370,579 H610", x: 440, y: 579, w: 170 },
-  mt: { d: "M278,331 L234,375 H30", x: 30, y: 375, w: 180 },
-  ms: { d: "M301,410 L256,455 H30", x: 30, y: 455, w: 190 },
+   `d` sai do ponto da capital; (x, y) é o início do texto, logo acima da linha.
+   São dois desenhos: no celular as letras são maiores e os nomes ficam mais perto do mapa. */
+const WIDE = {
+  id: "nid-map-wide",
+  w: 860, // o mapa (613 de largura) mais as colunas de texto à direita
+  h: 650,
+  font: 18,
+  hqFont: 20,
+  hit: 34,
+  line: 1.3,
+  dot: 5,
+  touch: 9,
+  callouts: {
+    ce: { d: "M554,141 L575,120 H845", x: 650, y: 120, w: 195 },
+    pb: { d: "M611,195 L625,190 H845", x: 650, y: 190, w: 195 },
+    ba: { d: "M554,289 L575,270 H845", x: 650, y: 270, w: 195 },
+    df: { d: "M406,334 L422,318 H845", x: 650, y: 318, w: 195 },
+    go: { d: "M385,349 L394,356 H845", x: 650, y: 356, w: 195 },
+    mg: { d: "M469,401 L477,393 H845", x: 650, y: 393, w: 195 },
+    es: { d: "M525,407 L545,429 H845", x: 650, y: 429, w: 195 },
+    sp: { d: "M428,457 L437,466 H845", x: 650, y: 466, w: 195 },
+    pr: { d: "M385,489 L401,505 H610", x: 470, y: 505, w: 140 },
+    sc: { d: "M396,524 L412,540 H610", x: 460, y: 540, w: 150 },
+    rs: { d: "M354,563 L370,579 H610", x: 440, y: 579, w: 170 },
+    mt: { d: "M278,331 L234,375 H30", x: 30, y: 375, w: 180 },
+    ms: { d: "M301,410 L256,455 H30", x: 30, y: 455, w: 190 },
+  } as Record<string, Callout>,
+};
+
+const COMPACT: typeof WIDE = {
+  id: "nid-map-compact",
+  w: 820,
+  h: 650,
+  font: 27,
+  hqFont: 28,
+  hit: 44,
+  line: 2,
+  dot: 7,
+  touch: 16,
+  callouts: {
+    ce: { d: "M554,141 L580,94 H816", x: 592, y: 94, w: 224 },
+    pb: { d: "M611,195 L602,166 H816", x: 602, y: 166, w: 214 },
+    ba: { d: "M554,289 L590,266 H816", x: 604, y: 266, w: 212 },
+    df: { d: "M406,334 L428,316 H816", x: 604, y: 316, w: 212 },
+    go: { d: "M385,349 L398,362 H816", x: 604, y: 362, w: 212 },
+    mg: { d: "M469,401 L480,408 H816", x: 560, y: 408, w: 256 },
+    es: { d: "M525,407 L550,452 H816", x: 574, y: 452, w: 242 },
+    sp: { d: "M428,457 L458,497 H816", x: 574, y: 497, w: 242 },
+    pr: { d: "M385,489 L412,541 H650", x: 450, y: 541, w: 200 },
+    sc: { d: "M396,524 L420,584 H650", x: 450, y: 584, w: 200 },
+    rs: { d: "M354,563 L400,628 H680", x: 450, y: 628, w: 230 },
+    mt: { d: "M278,331 L236,378 H4", x: 4, y: 378, w: 232 },
+    ms: { d: "M301,410 L252,478 H4", x: 4, y: 478, w: 248 },
+  },
 };
 
 const BY_ID: Record<string, StateInfo> = Object.fromEntries(STATES.map((s) => [s.id, s]));
@@ -45,7 +82,7 @@ const LEGEND = [
 const SHAPES = [...BRAZIL_STATES].sort((a, b) => Number(a.id === "df") - Number(b.id === "df"));
 
 type MapProps = {
-  labels: boolean;
+  layout: typeof WIDE;
   sel: string;
   hover: string | null;
   onSelect: (id: string) => void;
@@ -71,11 +108,11 @@ export function ActuationMap() {
         <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1.7fr_1fr]">
           <Reveal className="w-full min-w-0">
             <div className="relative hidden md:block">
-              <BrazilMap labels {...map} />
+              <BrazilMap layout={WIDE} {...map} />
               <AnimatePresence>{hover && <Tooltip key={hover} info={BY_ID[hover]} />}</AnimatePresence>
             </div>
-            <div className="mx-auto max-w-[460px] md:hidden">
-              <BrazilMap labels={false} {...map} />
+            <div className="-mx-3 sm:mx-auto sm:max-w-[560px] md:hidden">
+              <BrazilMap layout={COMPACT} {...map} />
             </div>
             <ul aria-label="Legenda do mapa" className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[11px] text-ink/70">
               {LEGEND.map((l) => (
@@ -85,14 +122,6 @@ export function ActuationMap() {
                 </li>
               ))}
             </ul>
-            {/* crédito exigido pela licença CC BY 4.0 do desenho do mapa */}
-            <p className="mt-2 text-center text-[11px] text-ink/65">
-              Mapa base:{" "}
-              <a href="https://github.com/VictorCazanave/svg-maps" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-                @svg-maps/brazil, de Victor Cazanave
-              </a>
-              , <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">CC BY 4.0</a>, adaptado.
-            </p>
           </Reveal>
 
           <Reveal delay={0.1} className="min-w-0">
@@ -181,8 +210,7 @@ export function ActuationMap() {
 }
 
 /* O teclado e leitores de tela usam os botões de UF; o desenho é o atalho visual para mouse e toque. */
-function BrazilMap({ labels, sel, hover, onSelect, onHover }: MapProps) {
-  const gradient = labels ? "nid-map-wide" : "nid-map-compact";
+function BrazilMap({ layout, sel, hover, onSelect, onHover }: MapProps) {
   const events = (id: string) => ({
     onClick: () => onSelect(id),
     onPointerEnter: (e: React.PointerEvent) => {
@@ -193,9 +221,9 @@ function BrazilMap({ labels, sel, hover, onSelect, onHover }: MapProps) {
   });
 
   return (
-    <svg viewBox={labels ? `0 0 ${W} ${H}` : BRAZIL_VIEWBOX} className="block h-auto w-full" aria-hidden>
+    <svg viewBox={`0 0 ${layout.w} ${layout.h}`} className="block h-auto w-full" aria-hidden>
       <defs>
-        <linearGradient id={gradient} gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="610" y2="360">
+        <linearGradient id={layout.id} gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="610" y2="360">
           <stop offset="0" stopColor="#5aa6d8" />
           <stop offset="0.55" stopColor="#14809f" />
           <stop offset="1" stopColor="#062c47" />
@@ -206,7 +234,7 @@ function BrazilMap({ labels, sel, hover, onSelect, onHover }: MapProps) {
         <path
           key={s.id}
           d={s.path}
-          fill={!BY_ID[s.id] ? `url(#${gradient})` : sel === s.id ? FILL.selected : hover === s.id ? FILL.hover : FILL.presence}
+          fill={!BY_ID[s.id] ? `url(#${layout.id})` : sel === s.id ? FILL.selected : hover === s.id ? FILL.hover : FILL.presence}
           stroke="#fff"
           strokeWidth={1}
           {...(BY_ID[s.id] ? events(s.id) : {})}
@@ -214,25 +242,20 @@ function BrazilMap({ labels, sel, hover, onSelect, onHover }: MapProps) {
       ))}
 
       {STATES.map((s) => {
-        const c = CALLOUTS[s.id];
+        const c = layout.callouts[s.id];
         const on = sel === s.id || hover === s.id;
         return (
           <g key={s.id} {...events(s.id)}>
-            {labels && (
-              <>
-                <rect x={c.x} y={c.y - 28} width={c.w} height={34} fill="transparent" />
-                <path d={c.d} fill="none" stroke={on ? "#7a3a05" : "#b45f14"} strokeWidth={on ? 2.4 : 1.3} />
-                <text x={c.x} y={c.y - 7} fontSize={s.hq ? 20 : 18} fontWeight={on || s.hq ? 800 : 500} fill={on ? "#7a3a05" : "#a95410"}>
-                  {s.hq ? `${s.uf} · Sede` : `${s.cities[0]} ${s.uf}`}
-                </text>
-              </>
-            )}
-            <circle cx={s.pin.x} cy={s.pin.y} r={labels ? 9 : 14} fill="transparent" />
-            <circle cx={s.pin.x} cy={s.pin.y} r={on ? 8 : labels ? 5 : 7} fill="#14181f" stroke="#fff" strokeWidth={on ? 2.5 : 1.5} />
+            <rect x={c.x} y={c.y - layout.hit + 6} width={c.w} height={layout.hit} fill="transparent" />
+            <path d={c.d} fill="none" stroke={on ? "#7a3a05" : "#b45f14"} strokeWidth={on ? layout.line + 1.1 : layout.line} />
+            <text x={c.x} y={c.y - 7} fontSize={s.hq ? layout.hqFont : layout.font} fontWeight={on || s.hq ? 800 : 500} fill={on ? "#7a3a05" : "#a95410"}>
+              {s.hq ? `${s.uf} · Sede` : `${s.cities[0]} ${s.uf}`}
+            </text>
+            <circle cx={s.pin.x} cy={s.pin.y} r={layout.touch} fill="transparent" />
+            <circle cx={s.pin.x} cy={s.pin.y} r={on ? layout.dot + 3 : layout.dot} fill="#14181f" stroke="#fff" strokeWidth={on ? 2.5 : 1.5} />
           </g>
         );
       })}
-
     </svg>
   );
 }
@@ -244,7 +267,7 @@ function Tooltip({ info }: { info: StateInfo }) {
   const extra = info.cities.length - 6;
 
   return (
-    <div className="pointer-events-none absolute z-20" style={{ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%`, transform: `translate(${shiftX}, ${shiftY})` }}>
+    <div className="pointer-events-none absolute z-20" style={{ left: `${(x / WIDE.w) * 100}%`, top: `${(y / WIDE.h) * 100}%`, transform: `translate(${shiftX}, ${shiftY})` }}>
       <motion.div
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}

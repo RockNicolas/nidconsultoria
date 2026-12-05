@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export function Footer() {
   return (
     // a folga embaixo evita que o botão flutuante do WhatsApp cubra o texto em telas menores
@@ -10,6 +12,11 @@ export function Footer() {
             <a href="https://rock-software-solutions.vercel.app/" target="_blank" rel="noopener noreferrer" className="font-bold text-white underline-offset-2 hover:underline">
               Rock Software Solutions
             </a>
+            {" · "}
+            {/* o desenho do mapa é CC BY 4.0: o crédito precisa continuar acessível pelo site */}
+            <Link href="/creditos" className="underline-offset-2 hover:underline">
+              Créditos
+            </Link>
           </p>
         </div>
         <p className="font-display font-bold tracking-wider text-white">
