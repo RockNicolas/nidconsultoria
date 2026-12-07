@@ -3,7 +3,7 @@ import "./globals.css";
 import { Analytics } from "@/components/Analytics";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-const TITLE = "NID Consultoria | Processos para construtoras e Sienge";
+const TITLE = "NID Consultoria em Processos Empresariais";
 const DESC =
   "Consultoria em processos para construtoras: mapeamento de processos, implantação do Sienge e indicadores em Power BI. 10 anos de experiência.";
 
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   keywords: ["consultoria para construtoras", "implantação Sienge", "mapeamento de processos", "Power BI construção civil", "gestão de obras", "NID Consultoria"],
   openGraph: {
-    title: "NID Consultoria — Processos organizados. Obras sob controle.",
+    title: TITLE,
     description: "Necessidade · Inovação · Domínio. 10 anos transformando a gestão de construtoras.",
     url: SITE_URL,
     siteName: SITE_NAME,
