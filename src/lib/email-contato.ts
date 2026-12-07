@@ -1,6 +1,7 @@
 /* E-mail que a NID recebe quando alguém pede um diagnóstico pelo site.
    Usa tabelas e estilos na própria tag para abrir bem no Gmail e no Outlook.
-   A imagem do topo e as fontes ficam em public/email/. */
+   A imagem do topo e as fontes ficam em public/email/. A imagem segue dentro do
+   e-mail (cid:), porque o Outlook bloqueia imagens buscadas na internet. */
 import { SITE_URL } from "./site";
 import { digitosTelefone, mascaraTelefone } from "./validacao";
 
@@ -60,7 +61,7 @@ export function montarEmailContato(lead: Lead) {
 <table role="presentation" class="cartao" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px; background:#ffffff; border-radius:14px; overflow:hidden;">
 
 <tr><td bgcolor="#14181f" style="background:#14181f; font-size:0; line-height:0;">
-<img src="${SITE_URL}/email/topo.jpg" width="600" alt="NID Consultoria · Novo pedido de diagnóstico" style="display:block; width:100%; max-width:600px; height:auto; border:0; color:#ffffff; font-size:18px; line-height:60px; text-align:center;">
+<img src="cid:topo" width="600" alt="NID Consultoria · Novo pedido de diagnóstico" style="display:block; width:100%; max-width:600px; height:auto; border:0; color:#ffffff; font-size:18px; line-height:60px; text-align:center;">
 </td></tr>
 
 <tr><td class="lado" style="padding:36px 44px 30px;">
@@ -111,5 +112,8 @@ ${linkEmail ? `<a class="botao" href="${linkEmail}" style="${botao} background:#
 
   const subject = linha(`Pedido de diagnóstico · ${lead.nome}${lead.empresa ? ` (${lead.empresa})` : ""}`);
 
-  return { subject, html, text };
+  // o Resend busca o arquivo e o anexa como imagem do corpo (cid:topo)
+  const attachments = [{ path: `${SITE_URL}/email/topo.jpg`, filename: "nid-diagnostico.jpg", content_id: "topo" }];
+
+  return { subject, html, text, attachments };
 }
