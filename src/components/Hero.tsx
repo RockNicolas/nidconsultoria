@@ -3,13 +3,7 @@ import { motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { HeroArt } from "./HeroArt";
 import { CountUp } from "./CountUp";
-
-const STATS = [
-  { n: 10, pre: "", post: "", u: " anos", d: "de NID Consultoria, fundada em 2016" },
-  { n: 15, pre: "+", post: "", u: " anos", d: "de experiência no setor da construção civil" },
-  { n: 30, pre: "", post: "+", u: "", d: "empresas parceiras atendidas" },
-  { n: 0, pre: "", post: "", u: " h", d: "cobradas por hora, sem surpresas na fatura" },
-];
+import { NUMEROS } from "@/data/numeros";
 
 export function Hero() {
   return (
@@ -55,7 +49,7 @@ export function Hero() {
         </motion.div>
 
         <dl className="mt-14 grid grid-cols-2 gap-y-6 md:mt-20 md:grid-cols-4 lg:pl-24">
-          {STATS.map((s, i) => (
+          {NUMEROS.map((s, i) => (
             <motion.div
               key={s.d}
               initial={{ opacity: 0, y: 16 }}
